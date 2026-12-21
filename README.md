@@ -1,5 +1,23 @@
-A **deterministic AI production pipeline** that uses **Python** as a strict manager to control **large language models** and prevent hallucinations. By anchoring the workflow in a central **JSON ledger**, the system ensures that marketing copy and technical specs for products, such as an **Amazon dash cam**, remain grounded in verified facts. The architecture also integrates with **Google Flow** and **Nano Banana Pro** to automate high-fidelity visual and video creation with consistent styling. Advanced strategies like **reverse-engineering prompts** from reference images and **batching visual strategy** are used to maintain narrative cohesion across e-commerce listings. Additionally, the technical documentation describes using **Playwright** and the **Chrome DevTools Protocol** to automate web-based AI tools that lack official APIs. This hybrid approach combines **reliable code execution** with **creative AI generation** to transform manual digital labor into a streamlined, scriptable ecosystem.
-# The Foreman and the Artist: Why Your AI Strategy is Hallucinating (and How to Fix It)
+# Deterministic Amazon Automation
+
+When listing copy is generated from prompts alone, unverified product features can slip into the result. This prototype gives reviewers a concrete alternative: a Python orchestrator, a JSON state design, prompts, and a sample product record. Use it to inspect how the workflow separates product facts from creative output, not as an installed or validated production pipeline.
+
+## Current status
+
+The [orchestrator](workflow_orchestrator.py) has a command-line entry point and JSON state handling. This checkout includes Python patch iterations and design documentation, but no dependency manifest, standalone test suite, or generated state. Static inspection did not verify end-to-end execution, integrations, or production readiness.
+
+## Start here
+
+Read the [workflow specification](workflow.md) for the stages and state model, then compare the [product example](PRODUCTS/ROAV%20by%20ANKER%20DASHCAM%20C1.md) with the [prompt library](docs/prompts.md) for the input and template roles.
+
+## Repository map
+
+| Area | What it contains |
+| --- | --- |
+| Implementation | [Orchestrator](workflow_orchestrator.py) is the main prototype. [Patch 01](patch_01.py), [01.1](patch_01.1.py), [01.2](patch_01.2.py), and [01.3](patch_01.3.py) are separate Python patch iterations. |
+| Architecture and check design | The [workflow specification](workflow.md) describes intended behavior. The article and design notes below give the rationale and test scenarios; they are not recorded pass/fail results. |
+
+## Design rationale: Separating workflow control from generation
 
 ### 1. The "Brilliant but Unreliable Intern" Problem
 
@@ -7,7 +25,7 @@ In the digital production landscape of March 2026, the industry has reached a fr
 
 The core issue is that we are treating Large Language Models (LLMs) like all-knowing managers when they are actually "brilliant but completely unreliable interns." As an architect, I see this daily: an LLM has an incredible vocabulary and synthesis skills, but left unsupervised, it acts like a distractable artist on an assembly line. Without rigid guardrails, that artist might decide to "paint the machinery pink" or hallucinate product features that simply do not exist.
 
-To move from stochastic creativity—that wild, probabilistic, and unpredictable output—to enterprise-ready results, we must shift to **deterministic workflows**. This isn't about better prompting; it’s about a fundamental architectural transition where specific inputs guarantee perfectly verified, high-fidelity assets every single time.
+To move from stochastic creativity—that wild, probabilistic, and unpredictable output—to enterprise-ready results, we must shift to **deterministic workflows**. This isn't about better prompting; it’s about a fundamental architectural transition where fixed inputs and validation make the process more repeatable, while generated assets still require verification.
 
 ### 2. The Power of the Ledger: Why Python Must Guard the Truth
 
